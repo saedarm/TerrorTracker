@@ -1,0 +1,360 @@
+{
+  // Colour groupings for the map. Presentation only — membership claims live in relationships.json.
+  "networks": [
+    { "id": "aq",      "name": "al-Qaeda and affiliates",      "color": "#b8741a" },
+    { "id": "isis",    "name": "Islamic State lineage",        "color": "#6d3b8c" },
+    { "id": "iran",    "name": "Iranian state and partners",   "color": "#16877b" },
+    { "id": "taliban", "name": "Taliban",                      "color": "#5b7a1c" },
+    { "id": "let",     "name": "Lashkar-e-Taiba",              "color": "#a8412b" },
+    { "id": "russia",  "name": "Wagner / Africa Corps",        "color": "#46607a" },
+    { "id": "none",    "name": "No documented affiliation",    "color": "#7d848d" }
+  ],
+
+  "actors": [
+    // ======================================================================== PEOPLE
+    {
+      "id": "bin-laden", "kind": "person", "name": "Osama bin Laden", "network": "aq",
+      "aliases": ["Usama bin Ladin", "Usama bin Laden", "Osama bin Ladin"], "wikidata": "Q1317",
+      "summary": "Founding leader of al-Qaeda. Killed by U.S. forces in Abbottabad, Pakistan, in May 2011.",
+      "sources": [ { "id": "911-commission", "locator": "ch. 2" }, { "id": "wh-2011-05-02-bin-laden" } ],
+      "ended": "2011-05-02",
+      "endedSource": { "id": "wh-2011-05-02-bin-laden", "locator": "raid on the Abbottabad compound; remarks delivered late on 1 May U.S. Eastern time" },
+      "keyframes": [
+        { "date": "1988", "lat": 34.0151, "lon": 71.5249, "place": "Peshawar, Pakistan", "precision": "city",
+          "note": "al-Qaeda founded", "source": { "id": "911-commission", "locator": "ch. 2.3" }, "confidence": "medium" },
+        { "date": "1990", "lat": 24.7136, "lon": 46.6753, "place": "Saudi Arabia", "precision": "country",
+          "note": "Back in Saudi Arabia when Iraq invaded Kuwait", "source": { "id": "911-commission", "locator": "ch. 2.3" }, "confidence": "medium" },
+        { "date": "1991", "lat": 15.5007, "lon": 32.5599, "place": "Khartoum, Sudan", "precision": "city",
+          "note": "Relocated to Sudan", "source": { "id": "911-commission", "locator": "ch. 2.3–2.4" }, "confidence": "medium" },
+        { "date": "1996-05", "lat": 34.4265, "lon": 70.4515, "place": "Jalalabad, Afghanistan", "precision": "city",
+          "note": "Left Sudan for Afghanistan", "source": { "id": "911-commission", "locator": "ch. 2.5" }, "confidence": "high" },
+        { "date": "1997", "lat": 31.6289, "lon": 65.7372, "place": "Kandahar, Afghanistan", "precision": "city",
+          "note": "Moved to Kandahar", "source": { "id": "911-commission", "locator": "ch. 2.5" }, "confidence": "medium" },
+        { "date": "2002", "hidden": true,
+          "note": "Crossed into Pakistan; no documented location until the 2011 raid",
+          "source": { "id": "wh-2011-05-02-bin-laden", "locator": "escaped across the Afghan border into Pakistan" }, "confidence": "medium" },
+        { "date": "2011-05-02", "lat": 34.1688, "lon": 73.2215, "place": "Abbottabad, Pakistan", "precision": "city",
+          "note": "Compound raided; bin Laden killed", "source": { "id": "wh-2011-05-02-bin-laden" }, "confidence": "high" }
+      ]
+    },
+    {
+      "id": "ksm", "kind": "person", "name": "Khalid Sheikh Mohammed", "network": "aq",
+      "aliases": ["KSM", "Khalid Shaikh Mohammed", "Khalid Shaykh Mohammad"],
+      "summary": "Named by the 9/11 Commission as the principal architect of the 9/11 attacks. Detained in Pakistan in a joint Pakistani-U.S. operation on 1 March 2003; the White House called him one of bin Laden's most senior lieutenants. Held at Guantanamo Bay; the military commission case against him has not reached a verdict, so nothing here is court-established.",
+      "sources": [ { "id": "911-commission", "locator": "ch. 5" }, { "id": "wh-2003-03-01-ksm" } ],
+      "keyframes": [
+        { "date": "2003-03-01", "lat": 33.6844, "lon": 73.0479, "place": "Pakistan", "precision": "country",
+          "note": "Detained with several other al-Qaeda operatives in a joint Pakistani-U.S. operation. Press reports place the raid in Rawalpindi; the White House statement does not name the city.",
+          "source": { "id": "wh-2003-03-01-ksm" }, "confidence": "high" }
+      ]
+    },
+    {
+      "id": "zawahiri", "kind": "person", "name": "Ayman al-Zawahiri", "network": "aq",
+      "aliases": ["al-Zawahiri", "Ayman al-Zawahri", "Aiman al-Zawahiri"],
+      "summary": "Bin Laden's deputy at the time of the 9/11 attacks and later al-Qaeda's emir, coordinating its branches from hiding. Killed by a U.S. airstrike in Kabul, announced by the White House on 1 August 2022.",
+      "sources": [ { "id": "wh-2022-08-01-zawahiri" }, { "id": "911-commission" } ],
+      "ended": "2022-07",
+      "endedSource": { "id": "wh-2022-08-01-zawahiri", "locator": "the strike took place 'on Saturday'; the Kabul date and the U.S. date differ, so this is recorded to the month" },
+      "keyframes": [
+        { "date": "2001-09-11", "hidden": true,
+          "note": "Bin Laden's deputy at the time of the attacks; these sources document no location for him until 2022",
+          "source": { "id": "wh-2022-08-01-zawahiri", "locator": "his number-two man, his deputy at the time of the terrorist attack of 9/11" }, "confidence": "high" },
+        { "date": "2022-07", "lat": 34.5553, "lon": 69.2075, "place": "Kabul, Afghanistan", "precision": "city",
+          "note": "Killed in a U.S. airstrike in Kabul", "source": { "id": "wh-2022-08-01-zawahiri" }, "confidence": "high" }
+      ]
+    },
+    {
+      "id": "soleimani", "kind": "person", "name": "Qasem Soleimani", "network": "iran",
+      "aliases": ["Qassem Soleimani", "Qassim Suleimani", "Qasem Solaimani"],
+      "summary": "Head of the Qods Force of Iran's Islamic Revolutionary Guard Corps. Killed in a U.S. strike announced by the Department of Defense on 2 January 2020.",
+      "sources": [ { "id": "dod-2020-01-02-soleimani" } ],
+      "ended": "2020-01",
+      "endedSource": { "id": "dod-2020-01-02-soleimani" },
+      "keyframes": [
+        { "date": "2020-01", "lat": 33.3152, "lon": 44.3661, "place": "Iraq", "precision": "country",
+          "note": "The Defense Department statement places his activity in Iraq and says he approved that week's attacks on the U.S. embassy in Baghdad, but does not name where the strike happened. Pinned to the capital.",
+          "source": { "id": "dod-2020-01-02-soleimani" }, "confidence": "medium" }
+      ]
+    },
+    {
+      "id": "zarqawi", "kind": "person", "name": "Abu Musab al-Zarqawi", "network": "isis",
+      "aliases": ["Abu Mus'ab al-Zarqawi", "al-Zarqawi"],
+      "summary": "Led Jama'at al-Tawhid wa'al-Jihad, designated by the U.S. in October 2004 and renamed al-Qaida in Iraq. Killed in a U.S. airstrike near Baqubah in June 2006.",
+      "sources": [ { "id": "state-2004-jtj" }, { "id": "state-crt-2006-iraq" } ],
+      "ended": "2006-06-07",
+      "endedSource": { "id": "usaf-2006-zarqawi" },
+      "keyframes": [
+        { "date": "2004-10", "lat": 33.3152, "lon": 44.3661, "place": "Iraq", "precision": "country",
+          "note": "His group's bombings documented across Iraq; his own location is not specified in the source",
+          "source": { "id": "state-2004-jtj" }, "confidence": "medium" },
+        { "date": "2006-06-07", "lat": 33.75, "lon": 44.65, "place": "Near Baqubah, Iraq", "precision": "city",
+          "note": "Killed in a U.S. airstrike", "source": { "id": "usaf-2006-zarqawi" }, "confidence": "high" }
+      ]
+    },
+    {
+      "id": "baghdadi", "kind": "person", "name": "Abu Bakr al-Baghdadi", "network": "isis",
+      "aliases": ["al-Baghdadi", "Abu Bakr al Baghdadi"],
+      "summary": "Became leader of the Islamic State of Iraq in 2010 and was declared caliph in June 2014. Died during a U.S. special operations raid in Syria's Idlib province in October 2019.",
+      "sources": [ { "id": "wilson-2019-isis-timeline" }, { "id": "ap-2019-isis-timeline" } ],
+      "ended": "2019-10-26",
+      "endedSource": { "id": "ap-2019-isis-timeline", "locator": "U.S. said he died on Saturday 26 Oct in Idlib province" },
+      "keyframes": [
+        { "date": "2014-07-04", "lat": 36.343, "lon": 43.129, "place": "al-Nuri Mosque, Mosul, Iraq", "precision": "city",
+          "note": "First public appearance: Friday sermon", "source": { "id": "ap-2019-isis-timeline" }, "confidence": "high" },
+        { "date": "2014-07-05", "hidden": true,
+          "note": "No documented location after the sermon; later heard only in recorded messages",
+          "source": { "id": "ap-2019-isis-timeline", "locator": "Aug 2018 audio recording" }, "confidence": "medium" },
+        { "date": "2019-10-26", "lat": 36.16, "lon": 36.63, "place": "Idlib province, Syria", "precision": "admin1",
+          "note": "Died during a U.S. raid", "source": { "id": "ap-2019-isis-timeline" }, "confidence": "high" }
+      ]
+    },
+    {
+      "id": "awlaki", "kind": "person", "name": "Anwar al-Awlaki", "network": "aq",
+      "aliases": ["Anwar al-Aulaqi", "Anwar Nasser Abdulla al-Aulaqi", "Anwar al-Awlaqi"],
+      "summary": "U.S.-Yemeni cleric designated by the U.S. Treasury and the UN in July 2010 as a leader of AQAP. Killed in Yemen in September 2011.",
+      "sources": [ { "id": "treasury-tg779" }, { "id": "un-1267-aulaqi" } ],
+      "ended": "2011-09-30",
+      "endedSource": { "id": "wh-2011-09-30-awlaki" },
+      "keyframes": [
+        { "date": "2000", "lat": 32.7157, "lon": -117.1611, "place": "San Diego, California", "precision": "city",
+          "note": "Imam at a San Diego mosque attended by two of the 9/11 hijackers", "source": { "id": "911-commission", "locator": "ch. 7" }, "confidence": "high" },
+        { "date": "2001", "lat": 38.8823, "lon": -77.1711, "place": "Falls Church, Virginia", "precision": "city",
+          "note": "Moved to a mosque in Falls Church", "source": { "id": "911-commission", "locator": "ch. 7" }, "confidence": "high" },
+        { "date": "2006", "lat": 15.3694, "lon": 44.191, "place": "Yemen", "precision": "country",
+          "note": "Imprisoned in Yemen", "source": { "id": "treasury-tg779" }, "confidence": "high" },
+        { "date": "2007-12", "lat": 15.3694, "lon": 44.191, "place": "Yemen", "precision": "country",
+          "note": "Released and went into hiding in Yemen", "source": { "id": "treasury-tg779" }, "confidence": "high" },
+        { "date": "2011-09-30", "lat": 16.6, "lon": 45.5, "place": "al-Jawf governorate, Yemen", "precision": "admin1",
+          "note": "Killed in an airstrike; a Yemeni official placed his hideout in al-Jawf",
+          "source": { "id": "cbs-2011-09-30-awlaki" }, "confidence": "medium" }
+      ]
+    },
+    {
+      "id": "headley", "kind": "person", "name": "David Coleman Headley", "network": "let",
+      "aliases": ["Daood Gilani", "Daood Sayed Gilani"],
+      "summary": "U.S. citizen, born Daood Gilani, who pleaded guilty in 2010 to scouting Mumbai targets for Lashkar-e-Taiba before the 2008 attacks and to planning an attack on a Danish newspaper. Sentenced to 35 years.",
+      "sources": [ { "id": "doj-2010-headley-plea" }, { "id": "doj-2013-headley-sentence" }, { "id": "cnn-2013-headley", "locator": "birth name; name change in 2006" } ],
+      "keyframes": [
+        { "date": "2002", "lat": 33.6844, "lon": 73.0479, "place": "Pakistan", "precision": "country",
+          "note": "Attended LeT training camps in Pakistan (five times, 2002–2005)", "source": { "id": "doj-2010-headley-plea" }, "confidence": "high" },
+        { "date": "2009-10-03", "lat": 41.8781, "lon": -87.6298, "place": "Chicago, Illinois", "precision": "city",
+          "note": "Arrested", "source": { "id": "doj-2010-headley-plea" }, "confidence": "high" }
+      ]
+    },
+    {
+      "id": "nidal-hasan", "kind": "person", "name": "Nidal Malik Hasan", "network": "none",
+      "aliases": ["Nidal Hasan"],
+      "summary": "U.S. Army psychiatrist who killed thirteen people at Fort Hood, Texas, in November 2009. The Webster Commission documented his earlier communications with Anwar al-Awlaki.",
+      "sources": [ { "id": "webster-2012" } ],
+      "keyframes": [
+        { "date": "2009-07-15", "lat": 31.135, "lon": -97.778, "place": "Fort Hood, Texas", "precision": "city",
+          "note": "Assigned to Darnall Army Medical Center at Fort Hood", "source": { "id": "gpo-2012-webster-hearing" }, "confidence": "high" }
+      ]
+    },
+    {
+      "id": "abdulmutallab", "kind": "person", "name": "Umar Farouk Abdulmutallab", "network": "aq",
+      "aliases": ["Umar Farouk AbdulMutallab"],
+      "summary": "Pleaded guilty to attempting to bomb Northwest Airlines Flight 253 on 25 December 2009; sentenced to life. Prosecutors described Awlaki's role in directing the plot.",
+      "sources": [ { "id": "doj-2012-abdulmutallab-sentence" }, { "id": "doj-2012-abdulmutallab-memo" } ],
+      "keyframes": [
+        { "date": "2009", "lat": 15.3694, "lon": 44.191, "place": "Yemen", "precision": "country",
+          "note": "Travelled to Yemen seeking to meet Awlaki", "source": { "id": "doj-2012-abdulmutallab-memo", "locator": "pp. 13–14" }, "confidence": "medium" },
+        { "date": "2009-12-25", "lat": 42.2124, "lon": -83.3534, "place": "Detroit, Michigan", "precision": "city",
+          "note": "Attempted bombing of Flight 253 on approach to Detroit", "source": { "id": "doj-2012-abdulmutallab-sentence" }, "confidence": "high" }
+      ]
+    },
+    {
+      "id": "assadi", "kind": "person", "name": "Assadollah Assadi", "network": "iran",
+      "aliases": ["Asadollah Assadi", "Assadolah Assadi"],
+      "summary": "Iranian diplomat accredited in Vienna, convicted by a Belgian court in 2021 over the foiled 2018 bomb plot against an Iranian opposition rally near Paris. Released to Iran in a 2023 prisoner exchange.",
+      "sources": [ { "id": "ctc-2018-deadly-diplomats" }, { "id": "cnn-2023-05-26-swap" }, { "id": "levitt-2024-iran-map", "locator": "p. 3–4" } ],
+      "keyframes": [
+        { "date": "2018", "lat": 48.2082, "lon": 16.3738, "place": "Vienna, Austria", "precision": "city",
+          "note": "Accredited to Iran's embassy in Vienna", "source": { "id": "ctc-2018-deadly-diplomats" }, "confidence": "high" },
+        { "date": "2018-06", "lat": 49.6116, "lon": 6.1319, "place": "Luxembourg", "precision": "city",
+          "note": "Allegedly handed explosives to the couple at a meeting in late June", "source": { "id": "ctc-2018-deadly-diplomats" }, "confidence": "medium" },
+        { "date": "2018-07-01", "lat": 49.93, "lon": 9.37, "place": "Spessart-Süd rest area, Germany", "precision": "city",
+          "note": "Arrested at a highway rest stop", "source": { "id": "ctc-2018-deadly-diplomats", "locator": "n. 6, Bavarian Police, 1 Jul 2018" }, "confidence": "medium" },
+        { "date": "2021", "lat": 50.8503, "lon": 4.3517, "place": "Belgium", "precision": "country",
+          "note": "Sentenced to 20 years by a Belgian court", "source": { "id": "cnn-2023-05-26-swap" }, "confidence": "high" },
+        { "date": "2023-05-26", "lat": 35.6892, "lon": 51.389, "place": "Tehran, Iran", "precision": "city",
+          "note": "Returned to Iran in an Oman-brokered prisoner exchange", "source": { "id": "iranintl-2023-05-26-assadi" }, "confidence": "high" }
+      ]
+    },
+
+    // ======================================================================== ORGANIZATIONS
+    {
+      "id": "al-qaeda", "kind": "organization", "name": "al-Qaeda", "network": "aq",
+      "aliases": ["al-Qa'ida", "al Qaeda", "Qaidat al-Jihad", "AQ"], "wikidata": "Q34490",
+      "summary": "Founded in 1988; led by Osama bin Laden. Positions below track its documented base of operations. Benjamin and Simon argue that as capable operatives such as Khalid Sheikh Mohammed were captured, the group grew far less dangerous, and that what followed was a \"relocalization of jihad\": affiliates turning on governments in the Muslim world rather than on the United States.",
+      "sources": [ { "id": "911-commission", "locator": "ch. 2" }, { "id": "atlantic-2024-saudi-complicity", "locator": "their interpretation, not a documented fact" } ],
+      "keyframes": [
+        { "date": "1988", "lat": 34.0151, "lon": 71.5249, "place": "Peshawar, Pakistan", "precision": "city",
+          "source": { "id": "911-commission", "locator": "ch. 2.3" }, "confidence": "medium" },
+        { "date": "1991", "lat": 15.5007, "lon": 32.5599, "place": "Khartoum, Sudan", "precision": "city",
+          "source": { "id": "911-commission", "locator": "ch. 2.4" }, "confidence": "medium" },
+        { "date": "1996-05", "lat": 34.4265, "lon": 70.4515, "place": "Jalalabad, Afghanistan", "precision": "city",
+          "source": { "id": "911-commission", "locator": "ch. 2.5" }, "confidence": "high" },
+        { "date": "1997", "lat": 31.6289, "lon": 65.7372, "place": "Kandahar, Afghanistan", "precision": "city",
+          "source": { "id": "911-commission", "locator": "ch. 2.5" }, "confidence": "medium" },
+        { "date": "2002", "lat": 33.0, "lon": 70.3, "place": "Afghanistan–Pakistan border region", "precision": "admin1",
+          "note": "After losing its Afghan safe haven, continued to operate from along the border",
+          "source": { "id": "wh-2011-05-02-bin-laden", "locator": "al Qaeda continued to operate from along that border" }, "confidence": "medium" }
+      ]
+    },
+    {
+      "id": "isis", "kind": "organization", "name": "Islamic State (ISIS)", "network": "isis",
+      "aliases": ["ISIS", "ISIL", "Da'esh", "Daesh", "al-Qaida in Iraq", "AQI", "Jama'at al-Tawhid wa'al-Jihad", "al-Zarqawi network", "Islamic State of Iraq", "ISI"],
+      "summary": "One U.S. terrorist designation, first made in October 2004, has followed this group through each of its names. Declared a 'caliphate' in June 2014; lost its last territory in March 2019. Benjamin and Simon read the group as a product of the Iraq war: the sectarian conflict that followed the removal of Saddam Hussein and the dismantling of the Iraqi state, and Sunni anger at losing their position, gave it a pull that bin Laden's global jihad never had. The Wilson Center timeline in the chronicle panel adds day-by-day context.",
+      "sources": [ { "id": "state-2004-jtj" }, { "id": "fr-2004-aqi" }, { "id": "crs-fto-list" }, { "id": "ap-2019-isis-timeline" }, { "id": "wilson-2019-isis-timeline" }, { "id": "atlantic-2024-saudi-complicity", "locator": "their interpretation, not a documented fact" } ],
+      "names": [
+        { "from": "2004-10", "name": "Jama'at al-Tawhid wa'al-Jihad", "source": { "id": "state-2004-jtj" } },
+        { "from": "2004-12", "name": "al-Qaida in Iraq", "source": { "id": "fr-2004-aqi" } },
+        { "from": "2006-10", "name": "Islamic State of Iraq", "source": { "id": "start-isis-narrative" } },
+        { "from": "2013-04", "name": "Islamic State of Iraq and al-Sham (ISIS)", "source": { "id": "brookings-2014-aq-isis" } },
+        { "from": "2014-06-29", "name": "Islamic State", "source": { "id": "ap-2019-isis-timeline" } }
+      ],
+      "keyframes": [
+        { "date": "2004-10", "lat": 33.3152, "lon": 44.3661, "place": "Iraq", "precision": "country",
+          "note": "Bombings documented in Mosul, Baqubah, Fallujah, Ramadi, Najaf and Baghdad", "source": { "id": "state-2004-jtj" }, "confidence": "high" },
+        { "date": "2014-01", "lat": 35.9594, "lon": 39.0079, "place": "Raqqa, Syria", "precision": "city",
+          "note": "Took sole control of Raqqa, which became its de facto capital", "source": { "id": "ap-2019-isis-timeline" }, "confidence": "high" },
+        { "date": "2017-10-17", "hidden": true, "note": "Lost Raqqa to the Syrian Democratic Forces",
+          "source": { "id": "ap-2019-isis-timeline" }, "confidence": "high" },
+        { "date": "2018-09-10", "lat": 34.69, "lon": 40.83, "place": "Deir ez-Zor province, Syria (Euphrates valley)", "precision": "admin1",
+          "note": "Its last territory in Syria, targeted by an SDF ground offensive", "source": { "id": "ap-2019-isis-timeline" }, "confidence": "medium" },
+        { "date": "2019-02", "lat": 34.45, "lon": 40.95, "place": "Baghouz, Syria", "precision": "city",
+          "note": "Final siege of its last holdout", "source": { "id": "wilson-2019-isis-timeline" }, "confidence": "high" },
+        { "date": "2019-03-23", "hidden": true, "note": "Lost its last territory at Baghouz",
+          "source": { "id": "ap-2019-isis-timeline" }, "confidence": "high" }
+      ]
+    },
+    {
+      "id": "aqap", "kind": "organization", "name": "al-Qaeda in the Arabian Peninsula", "network": "aq",
+      "aliases": ["AQAP", "al-Qa'ida in the Arabian Peninsula", "al-Qa'ida in Yemen"],
+      "summary": "Yemen-based group formed in January 2009; designated a U.S. FTO in January 2010.",
+      "sources": [ { "id": "treasury-tg779" }, { "id": "fr-2010-aqap" } ],
+      "keyframes": [
+        { "date": "2009-01", "lat": 15.3694, "lon": 44.191, "place": "Yemen", "precision": "country",
+          "note": "Inception", "source": { "id": "treasury-tg779" }, "confidence": "high" }
+      ]
+    },
+    {
+      "id": "isis-k", "kind": "organization", "name": "ISIL Khorasan", "network": "isis",
+      "aliases": ["ISIS-K", "ISIL-K", "Islamic State's Khorasan Province", "ISIS Wilayat Khorasan", "ISIL's South Asia Branch", "South Asian Chapter of ISIL"],
+      "summary": "Designated by the United States as a Foreign Terrorist Organization on 31 December 2015, under the name ISIL Khorasan and aliases that treat it as the Islamic State's branch in the region.",
+      "sources": [ { "id": "fr-2015-isil-khorasan" } ],
+      "keyframes": [
+        { "date": "2015-12-31", "lat": 34.5553, "lon": 69.2075, "place": "Afghanistan", "precision": "country",
+          "note": "The designation names no location. 'Khorasan' and the alias 'ISIL's South Asia Branch' place it in the Afghanistan-Pakistan region; pinned to Kabul, and held at low confidence until a source gives a position.",
+          "source": { "id": "fr-2015-isil-khorasan" }, "confidence": "low" }
+      ]
+    },
+    {
+      "id": "boko-haram", "kind": "organization", "name": "Boko Haram", "network": "none",
+      "aliases": ["Jama'atu Ahlis Sunna Lidda'awati wal-Jihad", "Jama'atu Ahlus-Sunnah Lidda'Awati Wal Jihad", "Nigerian Taliban", "People Committed to the Prophet's Teachings for Propagation and Jihad", "Sunni Group for Preaching and Jihad"],
+      "summary": "Designated by the United States as a Foreign Terrorist Organization on 5 November 2013. Its later relationship to the Islamic State is not yet sourced here, so it carries no network affiliation.",
+      "sources": [ { "id": "fr-2013-boko-haram" } ],
+      "keyframes": [
+        { "date": "2013-11-05", "lat": 9.0765, "lon": 7.3986, "place": "Nigeria", "precision": "country",
+          "note": "The designation names no location; the alias 'Nigerian Taliban' places it in Nigeria. Pinned to the capital.",
+          "source": { "id": "fr-2013-boko-haram" }, "confidence": "medium" }
+      ]
+    },
+    {
+      "id": "al-shabaab", "kind": "organization", "name": "al-Shabaab", "network": "aq",
+      "aliases": ["al Shabaab", "al-Shabab", "Harakat al-Shabaab al-Mujahideen"],
+      "summary": "Somali group designated a U.S. FTO in March 2008. Seed data is thin on purpose: its history needs a sourcing pass.",
+      "sources": [ { "id": "crs-fto-list" } ],
+      "keyframes": [
+        { "date": "2025-06", "lat": 2.0469, "lon": 45.3182, "place": "Somalia (central and southern)", "precision": "country",
+          "note": "Offensive to reconnect support zones in central and southern Somalia", "source": { "id": "criticalthreats-2025-06-12" }, "confidence": "medium" }
+      ]
+    },
+    {
+      "id": "taliban", "kind": "organization", "name": "Taliban", "network": "taliban",
+      "aliases": ["Afghan Taliban", "Islamic Emirate of Afghanistan"], "wikidata": "Q42418",
+      "summary": "Gave al-Qaeda safe haven in Afghanistan until late 2001; took Kabul again on 15 August 2021.",
+      "sources": [ { "id": "911-commission" }, { "id": "scr-2021-09-afghanistan" } ],
+      "keyframes": [
+        { "date": "1996-09", "lat": 34.5553, "lon": 69.2075, "place": "Kabul, Afghanistan", "precision": "city",
+          "note": "Captured Kabul", "source": { "id": "911-commission", "locator": "ch. 2.5" }, "confidence": "medium" },
+        { "date": "2001-12", "hidden": true, "note": "Removed from power",
+          "source": { "id": "911-commission", "locator": "ch. 10 (fall of the Taliban, late 2001)" }, "confidence": "high" },
+        { "date": "2021-08-15", "lat": 34.5553, "lon": 69.2075, "place": "Kabul, Afghanistan", "precision": "city",
+          "note": "Seized Kabul; President Ghani fled", "source": { "id": "scr-2021-09-afghanistan" }, "confidence": "high" }
+      ]
+    },
+    {
+      "id": "lashkar-e-taiba", "kind": "organization", "name": "Lashkar-e-Taiba", "network": "let",
+      "aliases": ["LeT", "Lashkar e Tayyiba", "Lashkar-e-Tayyiba"],
+      "summary": "Pakistan-based group that carried out the November 2008 Mumbai attacks, per Headley's guilty plea.",
+      "sources": [ { "id": "doj-2010-headley-plea" } ],
+      "keyframes": [
+        { "date": "2002", "lat": 33.6844, "lon": 73.0479, "place": "Pakistan", "precision": "country",
+          "note": "Operated training camps in Pakistan", "source": { "id": "doj-2010-headley-plea" }, "confidence": "high" }
+      ]
+    },
+    {
+      "id": "hezbollah", "kind": "organization", "name": "Hezbollah", "network": "iran",
+      "aliases": ["Hizballah", "Hizbullah", "Islamic Jihad Organization"], "wikidata": "Q41053",
+      "summary": "Lebanese group designated a U.S. FTO in 1997; the State Department's 2019 IRGC designation names it among groups the IRGC supports.",
+      "sources": [ { "id": "gao-15-629" }, { "id": "state-2019-irgc" } ],
+      "keyframes": [
+        { "date": "1989", "lat": 33.8547, "lon": 35.5018, "place": "South Beirut, Lebanon", "precision": "city",
+          "note": "Described in 1989 reporting as based in south Beirut", "source": { "id": "ctc-2018-deadly-diplomats", "locator": "quoting The Times, 3 Mar 1989" }, "confidence": "medium" }
+      ]
+    },
+    {
+      "id": "irgc", "kind": "organization", "name": "Islamic Revolutionary Guard Corps", "network": "iran",
+      "aliases": ["IRGC", "IRGC-QF", "Qods Force", "Quds Force", "Sepah"],
+      "summary": "Iranian military force, including the Qods Force, designated a U.S. FTO in April 2019.",
+      "sources": [ { "id": "state-2019-irgc" } ],
+      "keyframes": [
+        { "date": "2019-04", "lat": 35.6892, "lon": 51.389, "place": "Iran", "precision": "country",
+          "source": { "id": "state-2019-irgc" }, "confidence": "high" }
+      ]
+    },
+    {
+      "id": "mois", "kind": "organization", "name": "Ministry of Intelligence and Security", "network": "iran",
+      "aliases": ["MOIS", "VAJA", "Iranian Ministry of Intelligence"],
+      "summary": "Iran's intelligence ministry. German prosecutors tied Assadollah Assadi to it in 2018.",
+      "sources": [ { "id": "ctc-2018-deadly-diplomats" } ],
+      "keyframes": [
+        { "date": "2018-07", "lat": 35.6892, "lon": 51.389, "place": "Iran", "precision": "country",
+          "source": { "id": "ctc-2018-deadly-diplomats" }, "confidence": "high" }
+      ]
+    },
+    {
+      "id": "wagner", "kind": "organization", "name": "Wagner Group", "network": "russia",
+      "aliases": ["PMC Wagner", "Wagner Network"],
+      "summary": "Russian private military company. Designated a transnational criminal organization by the U.S. and proscribed as a terrorist group by the UK in 2023. It operates in several countries at once: Mali from late 2021 until its announced withdrawal in June 2025, and the Central African Republic and Sudan, each tracked as its own theatre below.",
+      "sources": [ { "id": "cnn-2023-09-06-wagner" }, { "id": "hansard-2023-wagner" }, { "id": "aljazeera-2025-06-06-wagner" } ],
+      "keyframes": [
+        { "date": "2021", "lat": 12.6392, "lon": -8.0029, "place": "Mali", "precision": "country",
+          "note": "Present in Mali since late 2021", "source": { "id": "yahoo-2025-06-wagner" }, "confidence": "medium" },
+        { "date": "2025-06-06", "hidden": true, "note": "Announced withdrawal from Mali. The other theatres below are unaffected by it.",
+          "source": { "id": "aljazeera-2025-06-06-wagner" }, "confidence": "high" },
+
+        { "theatre": "Central African Republic", "date": "2023-01-26", "lat": 4.3947, "lon": 18.5582,
+          "place": "Central African Republic", "precision": "country",
+          "note": "Designated under the Central African Republic sanctions programme on the same day as the transnational criminal organisation redesignation; Treasury cites mass executions, abductions and abuse in CAR.",
+          "source": { "id": "treasury-jy1502" }, "confidence": "medium" },
+        { "theatre": "Sudan", "date": "2023-05-25", "lat": 15.5007, "lon": 32.5599,
+          "place": "Sudan", "precision": "country",
+          "note": "Treasury states Wagner has been supplying Sudan's Rapid Support Forces with surface-to-air missiles.",
+          "source": { "id": "treasury-jy1502" }, "confidence": "medium" }
+      ]
+    },
+    {
+      "id": "africa-corps", "kind": "organization", "name": "Africa Corps", "network": "russia",
+      "aliases": ["Afrika Korps (Russia)", "Russian Africa Corps"],
+      "summary": "Kremlin-controlled paramilitary force under the Russian defence ministry; said it would remain in Mali after Wagner's departure.",
+      "sources": [ { "id": "aljazeera-2025-06-06-wagner" }, { "id": "rand-2025-wagner-mali" } ],
+      "keyframes": [
+        { "date": "2025-06-06", "lat": 12.6392, "lon": -8.0029, "place": "Mali", "precision": "country",
+          "note": "Remained in Mali after Wagner's withdrawal", "source": { "id": "aljazeera-2025-06-06-wagner" }, "confidence": "high" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+[
+  { "actor": "hezbollah", "authority": "U.S. Department of State", "regime": "Foreign Terrorist Organization",
+    "date": "1997-10-08", "sources": [ { "id": "gao-15-629", "locator": "Appendix III" } ] },
+
+  { "actor": "al-qaeda", "authority": "U.S. Department of State", "regime": "Foreign Terrorist Organization",
+    "date": "1999-10-08", "sources": [ { "id": "gao-15-629", "locator": "Appendix III" } ] },
+
+  { "actor": "taliban", "authority": "UN Security Council", "regime": "Sanctions under Resolution 1267",
+    "date": "1999-10-15",
+    "note": "The sanctions regime this resolution created; later resolutions extended it to al-Qaeda.",
+    "sources": [ { "id": "un-res-1267" } ] },
+
+  { "actor": "lashkar-e-taiba", "authority": "U.S. Department of State", "regime": "Foreign Terrorist Organization",
+    "date": "2001-12-26", "sources": [ { "id": "gao-15-629", "locator": "Appendix III" } ] },
+
+  { "actor": "isis", "authority": "U.S. Department of State", "regime": "Foreign Terrorist Organization",
+    "date": "2004-10-15",
+    "note": "Made against Jama'at al-Tawhid wa'al-Jihad; amended on 17 Dec 2004 to the group's new name, al-Qaida in Iraq. The same designation covers ISIS today.",
+    "sources": [ { "id": "state-2004-jtj" }, { "id": "fr-2004-aqi" }, { "id": "crs-fto-list" } ] },
+
+  { "actor": "al-shabaab", "authority": "U.S. Department of State", "regime": "Foreign Terrorist Organization",
+    "date": "2008-03-18", "sources": [ { "id": "crs-fto-list" } ] },
+
+  { "actor": "aqap", "authority": "U.S. Department of State", "regime": "Foreign Terrorist Organization",
+    "date": "2010-01-19", "sources": [ { "id": "fr-2010-aqap" }, { "id": "crs-fto-list" } ] },
+
+  { "actor": "awlaki", "authority": "U.S. Department of the Treasury (OFAC)", "regime": "Specially Designated Global Terrorist (E.O. 13224)",
+    "date": "2010-07-12",
+    "note": "Designated 12 July per the Federal Register; announced by Treasury on 16 July.",
+    "sources": [ { "id": "fr-2010-aulaqi" }, { "id": "treasury-tg779" } ] },
+
+  { "actor": "awlaki", "authority": "UN Security Council", "regime": "Al-Qaida sanctions list (Res. 1267/1989)",
+    "date": "2010-07-20", "sources": [ { "id": "un-1267-aulaqi" } ] },
+
+  { "actor": "irgc", "authority": "U.S. Department of State", "regime": "Foreign Terrorist Organization",
+    "date": "2019-04",
+    "note": "Includes the Qods Force.",
+    "sources": [ { "id": "state-2019-irgc" } ] },
+
+  { "actor": "boko-haram", "authority": "U.S. Department of State", "regime": "Foreign Terrorist Organization",
+    "date": "2013-11-05",
+    "note": "Signed 5 November 2013; published in the Federal Register on 14 November.",
+    "sources": [ { "id": "fr-2013-boko-haram" } ] },
+
+  { "actor": "isis-k", "authority": "U.S. Department of State", "regime": "Foreign Terrorist Organization",
+    "date": "2015-12-31",
+    "note": "Signed 31 December 2015; published in the Federal Register on 14 January 2016.",
+    "sources": [ { "id": "fr-2015-isil-khorasan" } ] },
+
+  { "actor": "wagner", "authority": "U.S. Department of the Treasury (OFAC)", "regime": "Sanctions under E.O. 13660 (Ukraine)",
+    "date": "2017-06-20",
+    "sources": [ { "id": "treasury-jy1502", "locator": "recounting the June 2017 designation" } ] },
+
+  { "actor": "wagner", "authority": "U.S. Department of the Treasury (OFAC)", "regime": "Transnational Criminal Organization",
+    "date": "2023-01-26",
+    "note": "A redesignation under E.O. 13581 as amended. Not an FTO designation.",
+    "sources": [ { "id": "treasury-jy1502", "locator": "recounting the 26 January 2023 redesignation" }, { "id": "cnn-2023-09-06-wagner" }, { "id": "hansard-2023-wagner" } ] },
+
+  { "actor": "wagner", "authority": "U.S. Department of the Treasury (OFAC)", "regime": "Sanctions under E.O. 13667 (Central African Republic)",
+    "date": "2023-01-26",
+    "sources": [ { "id": "treasury-jy1502" } ] },
+
+  { "actor": "wagner", "authority": "UK Home Office", "regime": "Proscribed organisation (Terrorism Act 2000)",
+    "date": "2023-09-15",
+    "sources": [ { "id": "abc-2023-09-15-wagner" }, { "id": "hansard-2023-wagner" } ] }
+]

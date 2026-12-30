@@ -1,0 +1,208 @@
+{
+  "type": "FeatureCollection",
+  // Coordinates are [lon, lat] — GeoJSON order. Fatalities only where a cited source states them.
+  "features": [
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [36.8219, -1.2921] },
+      "properties": {
+        "id": "1998-embassy-nairobi", "title": "U.S. embassy bombing, Nairobi", "type": "attack",
+        "date": "1998-08-07", "place": "Nairobi, Kenya", "precision": "city",
+        "perpetrators": ["al-qaeda"], "evidence": "official", "milestone": true,
+        "summary": "One of two near-simultaneous al-Qaeda bombings of U.S. embassies in East Africa.",
+        "sources": [ { "id": "911-commission", "locator": "ch. 4" } ] } },
+
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [39.2083, -6.7924] },
+      "properties": {
+        "id": "1998-embassy-dar", "title": "U.S. embassy bombing, Dar es Salaam", "type": "attack",
+        "date": "1998-08-07", "place": "Dar es Salaam, Tanzania", "precision": "city",
+        "perpetrators": ["al-qaeda"], "evidence": "official",
+        "summary": "The second of the two al-Qaeda embassy bombings that day.",
+        "sources": [ { "id": "911-commission", "locator": "ch. 4" } ] } },
+
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [44.9750, 12.7900] },
+      "properties": {
+        "id": "2000-uss-cole", "title": "USS Cole bombing", "type": "attack",
+        "date": "2000-10-12", "place": "Aden harbour, Yemen", "precision": "city",
+        "perpetrators": ["al-qaeda"], "fatalities": 17, "evidence": "official",
+        "summary": "Operatives in a small boat laden with explosives attacked the U.S. Navy destroyer, killing 17 of its crew.",
+        "sources": [ { "id": "911-commission", "locator": "ch. 6" } ] } },
+
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-74.0134, 40.7115] },
+      "properties": {
+        "id": "2001-09-11", "title": "September 11 attacks", "type": "attack",
+        "date": "2001-09-11", "place": "New York, Arlington and Shanksville (pinned to New York)", "precision": "exact",
+        "perpetrators": ["al-qaeda"], "people": ["bin-laden", "ksm"], "evidence": "official", "milestone": true,
+        "summary": "Hijacked airliners struck the World Trade Center and the Pentagon; a fourth crashed near Shanksville. Nearly 3,000 people were killed.",
+        "sources": [ { "id": "911-commission" }, { "id": "wh-2011-05-02-bin-laden", "locator": "nearly 3,000; carried out by al Qaeda" } ] } },
+
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [44.65, 33.75] },
+      "properties": {
+        "id": "2006-zarqawi-killed", "title": "Zarqawi killed in U.S. airstrike", "type": "counterTerrorism",
+        "date": "2006-06-07", "place": "Near Baqubah, Iraq", "precision": "city",
+        "people": ["zarqawi"], "evidence": "official", "milestone": true,
+        "summary": "Two U.S. Air Force F-16s dropped precision munitions near Baqubah, killing al-Qaeda in Iraq's leader.",
+        "sources": [ { "id": "usaf-2006-zarqawi" }, { "id": "state-crt-2006-iraq" } ] } },
+
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [72.8347, 18.9220] },
+      "properties": {
+        "id": "2008-mumbai", "title": "Mumbai attacks", "type": "attack",
+        "date": "2008-11", "place": "Mumbai, India", "precision": "city",
+        "perpetrators": ["lashkar-e-taiba"], "people": ["headley"], "fatalities": 164, "evidence": "adjudicated", "milestone": true,
+        "summary": "Coordinated LeT attacks killed approximately 164 people, including six Americans. Headley admitted scouting the targets.",
+        "sources": [ { "id": "doj-2010-headley-plea" }, { "id": "doj-2013-headley-sentence" } ] } },
+
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-87.6298, 41.8781] },
+      "properties": {
+        "id": "2009-headley-arrest", "title": "Headley arrested", "type": "judicial",
+        "date": "2009-10-03", "place": "Chicago, Illinois", "precision": "city",
+        "people": ["headley"], "evidence": "adjudicated",
+        "summary": "Arrested as he was about to leave the country. Pleaded guilty to all 12 counts in March 2010; sentenced to 35 years in January 2013.",
+        "sources": [ { "id": "doj-2010-headley-plea" }, { "id": "doj-2013-headley-sentence" } ] } },
+
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-97.778, 31.135] },
+      "properties": {
+        "id": "2009-fort-hood", "title": "Fort Hood shooting", "type": "attack",
+        "date": "2009-11-05", "place": "Fort Hood, Texas", "precision": "city",
+        "people": ["nidal-hasan"], "fatalities": 13, "evidence": "official",
+        "summary": "Hasan opened fire in the base's deployment centre, killing twelve soldiers and a Defense Department employee.",
+        "sources": [ { "id": "webster-2012" }, { "id": "gpo-2012-webster-hearing" } ] } },
+
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-83.3534, 42.2124] },
+      "properties": {
+        "id": "2009-flight-253", "title": "Attempted bombing of Northwest Flight 253", "type": "plot",
+        "date": "2009-12-25", "place": "Approach to Detroit, Michigan", "precision": "city",
+        "perpetrators": ["aqap"], "people": ["abdulmutallab", "awlaki"], "fatalities": 0, "evidence": "official", "milestone": true,
+        "summary": "The explosive device Abdulmutallab carried aboard the Detroit-bound flight failed. He pleaded guilty to all eight counts and was sentenced to life.",
+        "sources": [ { "id": "doj-2012-abdulmutallab-sentence" }, { "id": "wh-2011-09-30-awlaki" } ] } },
+
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [73.2215, 34.1688] },
+      "properties": {
+        "id": "2011-abbottabad", "title": "Abbottabad raid", "type": "counterTerrorism",
+        "date": "2011-05-02", "place": "Abbottabad, Pakistan", "precision": "city",
+        "people": ["bin-laden"], "evidence": "official", "milestone": true,
+        "summary": "A U.S. team raided a compound in Abbottabad and killed bin Laden.",
+        "sources": [ { "id": "wh-2011-05-02-bin-laden" } ] } },
+
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [45.5, 16.6] },
+      "properties": {
+        "id": "2011-awlaki-killed", "title": "Awlaki killed in airstrike", "type": "counterTerrorism",
+        "date": "2011-09-30", "place": "al-Jawf governorate, Yemen", "precision": "admin1",
+        "people": ["awlaki"], "evidence": "official",
+        "summary": "Killed in Yemen; announced by the President the same day.",
+        "sources": [ { "id": "wh-2011-09-30-awlaki" }, { "id": "cbs-2011-09-30-awlaki", "locator": "location" } ] } },
+
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [2.5155, 48.9725] },
+      "properties": {
+        "id": "2018-villepinte-plot", "title": "Villepinte rally bomb plot foiled", "type": "plot",
+        "date": "2018-06-30", "place": "Villepinte, near Paris, France", "precision": "city",
+        "people": ["assadi"], "fatalities": 0, "evidence": "adjudicated", "milestone": true,
+        "summary": "A couple carrying explosives was stopped in Belgium on the day of an Iranian opposition rally near Paris. A Belgian court convicted Assadi in 2021.",
+        "sources": [ { "id": "ctc-2018-deadly-diplomats" }, { "id": "cnn-2023-05-26-swap" }, { "id": "aljazeera-2023-05-26-swap" } ] } },
+
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [9.37, 49.93] },
+      "properties": {
+        "id": "2018-assadi-arrest", "title": "Assadi arrested in Germany", "type": "judicial",
+        "date": "2018-07-01", "place": "Spessart-Süd rest area, Germany", "precision": "city",
+        "people": ["assadi"], "evidence": "adjudicated",
+        "summary": "Arrested while returning to Austria and extradited to Belgium. Convicted of attempted terrorist murder and sentenced to 20 years (2021); released to Iran in a prisoner swap on 26 May 2023.",
+        "sources": [ { "id": "ctc-2018-deadly-diplomats", "locator": "n. 6" }, { "id": "france24-2023-05-26-swap" }, { "id": "cnn-2023-05-26-swap" } ] } },
+
+    // ---- ISIS lineage: each entry cross-checked between the Wilson Center and AP timelines ----
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [43.13, 36.34] },
+      "properties": {
+        "id": "2014-mosul-captured", "title": "ISIS captures Mosul", "type": "attack",
+        "date": "2014-06-10", "place": "Mosul, Iraq", "precision": "city",
+        "perpetrators": ["isis"], "evidence": "reported", "milestone": true,
+        "summary": "The group seized Iraq's second-largest city and pushed south as Iraqi forces collapsed. AP dates it to June 2014; the Wilson Center to 10 June.",
+        "sources": [ { "id": "wilson-2019-isis-timeline", "locator": "June 10, 2014" }, { "id": "ap-2019-isis-timeline", "locator": "June 2014" } ] } },
+
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [41.8765, 36.3209] },
+      "properties": {
+        "id": "2014-sinjar", "title": "ISIS captures Sinjar", "type": "attack",
+        "date": "2014-08-02", "endDate": "2014-08-03", "place": "Sinjar, Iraq", "precision": "city",
+        "perpetrators": ["isis"], "evidence": "reported",
+        "summary": "Thousands of Yazidi civilians fled. AP describes the start of a systematic slaughter of the Yazidi community and the abduction of women and girls.",
+        "sources": [ { "id": "wilson-2019-isis-timeline", "locator": "Aug. 2-3, 2014" }, { "id": "ap-2019-isis-timeline", "locator": "August 2014" } ] } },
+
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [2.3708, 48.8631] },
+      "properties": {
+        "id": "2015-paris", "title": "Paris attacks", "type": "attack",
+        "date": "2015-11-13", "place": "Paris: Bataclan, bars and restaurants, Stade de France (pinned to the Bataclan)", "precision": "city",
+        "perpetrators": ["isis"], "fatalities": 130, "evidence": "adjudicated", "milestone": true,
+        "summary": "Coordinated shootings and bombings claimed by the Islamic State. In June 2022 a special terrorism court convicted all 20 defendants; the sole surviving attacker was sentenced to life without parole.",
+        "sources": [ { "id": "npr-2022-paris-verdict" }, { "id": "france24-2022-paris-verdict" }, { "id": "wilson-2019-isis-timeline", "locator": "Nov. 13, 2015" } ] } },
+
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [44.425, 33.308] },
+      "properties": {
+        "id": "2016-karrada", "title": "Karrada truck bombing, Baghdad", "type": "attack",
+        "date": "2016-07-03", "place": "Baghdad, Iraq", "precision": "city",
+        "perpetrators": ["isis"], "evidence": "reported",
+        "summary": "A suicide truck bomb on a busy shopping street. Death tolls in the cited sources differ, from more than 200 (Wilson Center) to almost 300 (AP), so no number is recorded.",
+        "sources": [ { "id": "wilson-2019-isis-timeline", "locator": "July 3, 2016" }, { "id": "ap-2019-isis-timeline", "locator": "July 3, 2016" } ] } },
+
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [39.0079, 35.9594] },
+      "properties": {
+        "id": "2017-raqqa-falls", "title": "Raqqa falls to the SDF", "type": "counterTerrorism",
+        "date": "2017-10-17", "place": "Raqqa, Syria", "precision": "city",
+        "targets": ["isis"], "evidence": "reported",
+        "summary": "U.S.-backed Syrian Democratic Forces took full control of the group's de facto capital after a months-long campaign.",
+        "sources": [ { "id": "wilson-2019-isis-timeline", "locator": "Oct. 17, 2017" }, { "id": "ap-2019-isis-timeline", "locator": "Oct. 17, 2017" } ] } },
+
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [40.95, 34.45] },
+      "properties": {
+        "id": "2019-baghouz", "title": "Baghouz captured; territorial caliphate ends", "type": "counterTerrorism",
+        "date": "2019-03-23", "place": "Baghouz, Syria", "precision": "city",
+        "targets": ["isis"], "evidence": "reported", "milestone": true,
+        "summary": "The SDF declared the complete capture of Baghouz, ending the group's claim to any territory.",
+        "sources": [ { "id": "wilson-2019-isis-timeline", "locator": "March 23, 2019" }, { "id": "ap-2019-isis-timeline", "locator": "March 23, 2019" } ] } },
+
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [36.63, 36.16] },
+      "properties": {
+        "id": "2019-baghdadi-killed", "title": "Baghdadi dies in U.S. raid", "type": "counterTerrorism",
+        "date": "2019-10-26", "place": "Idlib province, Syria", "precision": "admin1",
+        "people": ["baghdadi"], "evidence": "reported", "milestone": true,
+        "summary": "Died during a U.S. special operations raid; the U.S. said he detonated a suicide vest in a tunnel.",
+        "sources": [ { "id": "wilson-2019-isis-timeline", "locator": "October 26, 2019" }, { "id": "ap-2019-isis-timeline", "locator": "Oct. 27, 2019" } ] } },
+
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [73.0479, 33.6844] },
+      "properties": {
+        "id": "2003-ksm-detained", "title": "Khalid Sheikh Mohammed detained", "type": "counterTerrorism",
+        "date": "2003-03-01", "place": "Pakistan", "precision": "country",
+        "people": ["ksm"], "targets": ["al-qaeda"], "evidence": "official", "milestone": true,
+        "summary": "A joint Pakistani-U.S. operation detained several al-Qaeda operatives, among them the man the 9/11 Commission would name as the attacks' principal architect.",
+        "sources": [ { "id": "wh-2003-03-01-ksm" }, { "id": "911-commission", "locator": "ch. 5" } ] } },
+
+    // ---- Attacks whose victims were not Western. The map is useless as a picture of
+    // ---- terrorism if it only plots the events that killed Europeans and Americans.
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [43.68, 34.61] },
+      "properties": {
+        "id": "2014-camp-speicher", "title": "Camp Speicher massacre", "type": "attack",
+        "date": "2014-06-12", "endDate": "2014-06-14", "place": "Tikrit, Salah al-Din province, Iraq", "precision": "city",
+        "perpetrators": ["isis"], "fatalities": 1700, "evidence": "official", "milestone": true,
+        "summary": "Soldiers, cadets and volunteers who had left the Tikrit Air Academy were captured and taken to the Presidential Palace Complex, where around 1,700 were shot at close range over at least three days. Others intercepted on the Baghdad-Mosul highway are still missing.",
+        "sources": [ { "id": "unitad-speicher" } ] } },
+
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [45.3182, 2.0469] },
+      "properties": {
+        "id": "2017-mogadishu", "title": "Mogadishu truck bombing", "type": "attack",
+        "date": "2017-10-14", "place": "Mogadishu, Somalia", "precision": "city",
+        "fatalities": 200, "evidence": "official", "milestone": true,
+        "summary": "An attack on civilians killed more than 200 people. The Security Council's statement names no group and no group is recorded here as responsible; the figure shown is the floor that statement gives.",
+        "sources": [ { "id": "un-sc-2017-mogadishu" } ] } },
+
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [44.3661, 33.3152] },
+      "properties": {
+        "id": "2020-soleimani-killed", "title": "Soleimani killed in U.S. strike", "type": "counterTerrorism",
+        "date": "2020-01", "place": "Iraq", "precision": "country",
+        "people": ["soleimani"], "targets": ["irgc"], "evidence": "official", "milestone": true,
+        "summary": "The Department of Defense announced on 2 January 2020 that it had killed the head of the IRGC's Qods Force. The statement does not say where the strike took place.",
+        "sources": [ { "id": "dod-2020-01-02-soleimani" } ] } },
+
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [69.2075, 34.5553] },
+      "properties": {
+        "id": "2022-zawahiri-killed", "title": "Zawahiri killed in U.S. airstrike", "type": "counterTerrorism",
+        "date": "2022-07", "place": "Kabul, Afghanistan", "precision": "city",
+        "people": ["zawahiri"], "targets": ["al-qaeda"], "evidence": "official", "milestone": true,
+        "summary": "A U.S. airstrike in Kabul killed al-Qaeda's emir, announced by the White House on 1 August 2022.",
+        "sources": [ { "id": "wh-2022-08-01-zawahiri" } ] } }
+  ]
+}

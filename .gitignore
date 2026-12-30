@@ -1,0 +1,10 @@
+node_modules
+dist
+.DS_Store
+
+# UCDP downloads. The raw dataset is hundreds of megabytes and is not ours to
+# redistribute; the import's output is committed, the input never is.
+*.csv
+!test/fixtures/*.csv
+ged*.zip
+ged*.pdf

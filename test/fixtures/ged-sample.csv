@@ -1,0 +1,7 @@
+id,year,type_of_violence,side_a,side_b,where_description,where_prec,adm_1,latitude,longitude,country,date_prec,date_start,date_end,best,source_headline
+101,2015,3,Civilians,Al-Shabaab,Garissa University College,1,Garissa,-0.4536,39.6461,Kenya,1,2015-04-02,2015-04-02,148,Gunmen storm Kenyan university
+102,2014,3,Civilians,Jama'atu Ahlis Sunna Lidda'awati wal-Jihad,Gwoza,3,Borno,11.0865,13.6946,Nigeria,4,2014-08-06,2014-08-31,120,"Attack on town, dozens dead"
+103,2016,1,Government of Iraq,IS,Mosul,2,Ninewa,36.335,43.1189,Iraq,1,2016-10-17,2016-10-17,42,Battle for Mosul begins
+104,2017,3,Civilians,Unknown armed group,Unclear,6,,2.0469,45.3182,Somalia,1,2017-10-14,2017-10-14,587,Truck bomb kills hundreds
+105,2019,3,Civilians,IS,,7,,33.3152,44.3661,Iraq,5,2019-01-01,2019-12-31,0,No deaths recorded
+106,2012,3,Civilians,IS,Bad coords,1,,999,43.0,Iraq,1,2012-05-05,2012-05-05,10,Broken row

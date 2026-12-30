@@ -1,0 +1,109 @@
+[
+  // "start" = earliest date the cited sources document, not necessarily when it began.
+  // No "end" = no documented end; the edge still closes when either actor ends.
+
+  // ---- al-Qaeda core --------------------------------------------------------------------
+  { "id": "binladen-leads-aq", "from": "bin-laden", "to": "al-qaeda", "type": "leader_of",
+    "start": "1988", "evidence": "official",
+    "claim": "Bin Laden led al-Qaeda from its founding in 1988 until his death.",
+    "sources": [ { "id": "911-commission", "locator": "ch. 2.3" },
+                 { "id": "wh-2011-05-02-bin-laden", "locator": "for over two decades, al Qaeda's leader" } ] },
+
+  { "id": "taliban-hosts-aq", "from": "taliban", "to": "al-qaeda", "type": "hosted",
+    "start": "1996-05", "end": "2001-12", "evidence": "official",
+    "claim": "The Taliban government gave bin Laden and al-Qaeda safe haven and support in Afghanistan until it was removed in late 2001.",
+    "sources": [ { "id": "911-commission", "locator": "ch. 2.5; ch. 10" },
+                 { "id": "wh-2011-05-02-bin-laden", "locator": "had given bin Laden and al Qaeda safe haven and support" } ] },
+
+  { "id": "ksm-officer-aq", "from": "ksm", "to": "al-qaeda", "type": "officer_of",
+    "start": "2001-09-11", "evidence": "official",
+    "claim": "The 9/11 Commission describes him as one of bin Laden's subordinate commanders and the chief manager of the 'planes operation'. The White House called him one of bin Laden's most senior lieutenants and a key al-Qaeda planner.",
+    "sources": [ { "id": "911-commission", "locator": "ch. 5" }, { "id": "wh-2003-03-01-ksm" } ] },
+
+  { "id": "zawahiri-officer-aq", "from": "zawahiri", "to": "al-qaeda", "type": "officer_of",
+    "start": "2001-09-11", "evidence": "official",
+    "claim": "The White House described him as bin Laden's number two and his deputy at the time of the 9/11 attacks, and as deeply involved in planning them.",
+    "sources": [ { "id": "wh-2022-08-01-zawahiri" }, { "id": "911-commission", "locator": "ch. 2" } ] },
+
+  { "id": "zawahiri-leads-aq", "from": "zawahiri", "to": "al-qaeda", "type": "leader_of",
+    "start": "2022-07", "evidence": "official",
+    "claim": "The White House called him the emir of al-Qaeda, coordinating its branches from hiding. This record starts where the cited statement documents it, not where his leadership began: no source here dates the succession.",
+    "sources": [ { "id": "wh-2022-08-01-zawahiri" } ] },
+
+  { "id": "soleimani-leads-irgc", "from": "soleimani", "to": "irgc", "type": "leader_of",
+    "start": "2020-01", "evidence": "official",
+    "claim": "The Department of Defense identified him as head of the Islamic Revolutionary Guard Corps-Quds Force, which it describes as a U.S.-designated Foreign Terrorist Organization.",
+    "sources": [ { "id": "dod-2020-01-02-soleimani" } ] },
+
+  // ---- Zarqawi / ISIS lineage -----------------------------------------------------------
+  { "id": "zarqawi-leads-jtj", "from": "zarqawi", "to": "isis", "type": "leader_of",
+    "start": "2004-10", "evidence": "official",
+    "claim": "The State Department's October 2004 designation describes the group, also known as the al-Zarqawi network, as led by Zarqawi. Its 2006 terrorism report calls him AQI's leader at his death.",
+    "sources": [ { "id": "state-2004-jtj" }, { "id": "state-crt-2006-iraq" } ] },
+
+  { "id": "isis-affiliate-aq", "from": "isis", "to": "al-qaeda", "type": "affiliate_of",
+    "start": "2004-10", "end": "2014-02-02", "evidence": "official",
+    "claim": "In October 2004 the State Department cited the group's links to al-Qaida; in December its designation was amended to its new name, al-Qaida in Iraq. On 2 February 2014 al-Qaeda's general command publicly disowned ISIS.",
+    "sources": [ { "id": "state-2004-jtj", "locator": "start: links to al-Qaida" },
+                 { "id": "fr-2004-aqi", "locator": "start: name amended to al-Qaida in Iraq" },
+                 { "id": "aljazeera-2014-02-03-aq-isil", "locator": "end" },
+                 { "id": "winep-2014-aq-isis", "locator": "end: statement released on the evening of 2 Feb" } ] },
+
+  { "id": "baghdadi-leads-isis", "from": "baghdadi", "to": "isis", "type": "leader_of",
+    "start": "2010-04", "evidence": "reported",
+    "claim": "The Wilson Center timeline dates his leadership of ISI to April 2010; AP describes him as the leader of al-Qaida's branch in Iraq by April 2013 and records him being declared caliph in June 2014.",
+    "sources": [ { "id": "wilson-2019-isis-timeline", "locator": "April 2010 (citing CNN)" },
+                 { "id": "ap-2019-isis-timeline", "locator": "April 2013; 29 June 2014" } ] },
+
+  { "id": "isis-k-affiliate-isis", "from": "isis-k", "to": "isis", "type": "affiliate_of",
+    "start": "2015-12-31", "evidence": "official",
+    "claim": "The State Department designated it as ISIL Khorasan, with aliases including 'Islamic State's Khorasan Province' and 'ISIL's South Asia Branch', treating it as the Islamic State's branch in the region.",
+    "sources": [ { "id": "fr-2015-isil-khorasan" } ] },
+
+  // ---- Awlaki's network -----------------------------------------------------------------
+  { "id": "awlaki-leads-aqap", "from": "awlaki", "to": "aqap", "type": "leader_of",
+    "start": "2010-07", "evidence": "official",
+    "claim": "Designated by the U.S. Treasury and listed by the UN in July 2010 as a leader of AQAP; described by the President in 2011 as its leader of external operations.",
+    "sources": [ { "id": "treasury-tg779" }, { "id": "un-1267-aulaqi" }, { "id": "wh-2011-09-30-awlaki" } ] },
+
+  { "id": "hasan-contacts-awlaki", "from": "nidal-hasan", "to": "awlaki", "type": "communicated_with",
+    "start": "2008-12-17", "end": "2009-06-16", "evidence": "official",
+    "claim": "The FBI-commissioned Webster report documents eighteen communications between Hasan and Awlaki, from Hasan's first message on 17 Dec 2008 to his last on 16 Jun 2009, which Awlaki did not answer.",
+    "sources": [ { "id": "webster-2012" }, { "id": "gpo-2012-webster-hearing", "locator": "Commission testimony: first and last message dates" } ] },
+
+  { "id": "awlaki-directs-abdulmutallab", "from": "awlaki", "to": "abdulmutallab", "type": "directed",
+    "start": "2009", "end": "2009-12-25", "evidence": "official",
+    "claim": "Prosecutors' sentencing memorandum describes Abdulmutallab travelling to Yemen to meet Awlaki; the President stated in 2011 that Awlaki directed the Christmas Day 2009 attempt. Abdulmutallab's own guilty plea was to the bombing charges.",
+    "sources": [ { "id": "doj-2012-abdulmutallab-memo", "locator": "pp. 13–14" },
+                 { "id": "wh-2011-09-30-awlaki", "locator": "He directed the failed attempt to blow up an airplane on Christmas Day in 2009" },
+                 { "id": "treasury-tg779", "locator": "ties to Abdulmutallab" } ] },
+
+  // ---- Headley ---------------------------------------------------------------------------
+  { "id": "headley-trains-let", "from": "headley", "to": "lashkar-e-taiba", "type": "trained_with",
+    "start": "2002", "end": "2005", "evidence": "adjudicated",
+    "claim": "Admitted in his guilty plea to attending LeT training camps in Pakistan on five occasions between 2002 and 2005.",
+    "sources": [ { "id": "doj-2010-headley-plea" } ] },
+
+  { "id": "headley-surveils-for-let", "from": "headley", "to": "lashkar-e-taiba", "type": "conducted_surveillance_for",
+    "start": "2005", "end": "2008-11", "evidence": "adjudicated",
+    "claim": "Admitted that from late 2005, on instructions from three LeT members, he made five surveillance trips to India before the November 2008 Mumbai attacks.",
+    "sources": [ { "id": "doj-2010-headley-plea" }, { "id": "doj-2013-headley-sentence" } ] },
+
+  // ---- Iran -----------------------------------------------------------------------------
+  { "id": "assadi-officer-mois", "from": "assadi", "to": "mois", "type": "officer_of",
+    "start": "2018-07", "evidence": "official",
+    "claim": "German federal prosecutors described Assadi as an intelligence officer under diplomatic cover and tied him to Iran's Ministry of Intelligence and Security.",
+    "sources": [ { "id": "ctc-2018-deadly-diplomats", "locator": "citing German prosecutors (n. 7)" },
+                 { "id": "ap-2018-07-11-assadi", "locator": "the report CTC cites for this statement" } ] },
+
+  { "id": "hezbollah-supported-by-irgc", "from": "hezbollah", "to": "irgc", "type": "supported_by",
+    "start": "2019-04", "evidence": "official",
+    "claim": "The State Department's April 2019 FTO designation of the IRGC names Hizballah among the groups it provides financial and material support, training, weapons, and direction to.",
+    "sources": [ { "id": "state-2019-irgc" } ] },
+
+  // ---- Russia ---------------------------------------------------------------------------
+  { "id": "wagner-to-africa-corps-mali", "from": "wagner", "to": "africa-corps", "type": "succeeded_by",
+    "start": "2025-06-06", "evidence": "reported",
+    "claim": "In Mali: Wagner announced its withdrawal on 6 June 2025 and the Kremlin-controlled Africa Corps said it would stay. RAND describes Wagner's Africa operations as restructured into Africa Corps.",
+    "sources": [ { "id": "aljazeera-2025-06-06-wagner" }, { "id": "rand-2025-wagner-mali" } ] }
+]

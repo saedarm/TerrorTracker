@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Terror network atlas</title>
+    <meta
+      name="claude:search"
+      content="An interactive atlas of terrorist networks drawn as a pale printed map plate. Drag the timeline at the bottom to move through 1988 to now and watch people, organisations and the documented links between them appear, move and disappear. Click anyone to see where they were, who they were linked to and the court records, designations and reports each claim rests on. Also called a terror network map, a conflict timeline map, or a sourced militant network explorer."
+    />
+    <meta
+      name="description"
+      content="People, organisations and the documented links between them, plotted on a timeline where every claim carries its evidence and its source."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <main id="map" aria-label="Map"></main>
+
+      <section class="cartouche">
+        <h1>Terror networks, 1988 to now</h1>
+        <p class="standfirst">
+          People, organisations and the documented links between them. Every claim on this map
+          carries the evidence it rests on and the document it came from.
+        </p>
+
+        <button id="tour-start" class="chip chip-wide tour-start">Take the tour</button>
+
+        <dl class="key">
+          <div><dt><span class="k-line k-adjudicated"></span></dt><dd>Established in court</dd></div>
+          <div><dt><span class="k-line k-official"></span></dt><dd>Official: designation, inquiry, prosecutors</dd></div>
+          <div><dt><span class="k-line k-dataset"></span></dt><dd>Coded by a research dataset</dd></div>
+          <div><dt><span class="k-line k-reported"></span></dt><dd>Reported by two independent outlets</dd></div>
+        </dl>
+        <dl class="key key-marks">
+          <div><dt><span class="k-person"></span></dt><dd>Person</dd></div>
+          <div><dt><span class="k-org"></span></dt><dd>Group</dd></div>
+          <div><dt><span class="k-dot dot-attack"></span></dt><dd>Attack</dd></div>
+          <div><dt><span class="k-dot dot-plot"></span></dt><dd>Plot</dd></div>
+          <div><dt><span class="k-dot dot-counterTerrorism"></span></dt><dd>Counterterrorism</dd></div>
+          <div><dt><span class="k-dot dot-judicial"></span></dt><dd>Judicial</dd></div>
+        </dl>
+
+        <p class="caveat">
+          A faded marker marked “as of” has no documented position in the last two years.
+        </p>
+        <details class="check" id="composition">
+          <summary>What this map is made of</summary>
+          <div id="composition-detail"></div>
+        </details>
+        <details class="check">
+          <summary id="data-check">Data check</summary>
+          <pre id="data-check-detail"></pre>
+        </details>
+        <p class="stamp" id="stamp"></p>
+      </section>
+
+      <aside id="panel">
+        <div class="find">
+          <label class="field">
+            <span>Find a person or group</span>
+            <input
+              id="search"
+              list="names"
+              type="search"
+              placeholder="Aulaqi, Usama bin Ladin, AQI"
+              autocomplete="off"
+            />
+          </label>
+          <datalist id="names"></datalist>
+          <p id="search-status" class="meta" role="status"></p>
+        </div>
+
+        <button id="clear" class="clear" hidden>Clear selection</button>
+        <article id="detail" hidden></article>
+
+        <section class="block">
+          <h3>Events in view</h3>
+          <div id="events"></div>
+        </section>
+
+        <section class="block" id="notes-section">
+          <h3>Timeline notes</h3>
+          <div id="notes"></div>
+        </section>
+      </aside>
+
+      <section id="tour" hidden>
+        <p id="tour-say"></p>
+        <div class="tour-controls">
+          <span id="tour-count" class="meta"></span>
+          <button id="tour-back" class="chip">Back</button>
+          <button id="tour-next" class="chip chip-wide">Next</button>
+          <button id="tour-exit" class="chip">Leave tour</button>
+        </div>
+      </section>
+
+      <footer id="deck">
+        <div class="readout">
+          <p id="date">—</p>
+          <p id="counts" class="meta"></p>
+        </div>
+
+        <div class="controls">
+          <button id="play" class="chip chip-wide" aria-pressed="false">Play</button>
+          <label class="field inline">
+            <span>Speed</span>
+            <select id="speed">
+              <option value="30">1 month a second</option>
+              <option value="182">6 months a second</option>
+              <option value="365" selected>1 year a second</option>
+              <option value="1095">3 years a second</option>
+            </select>
+          </label>
+          <label class="field inline">
+            <span>Events from</span>
+            <select id="window">
+              <option value="30">the last 30 days</option>
+              <option value="365" selected>the last year</option>
+              <option value="1826">the last 5 years</option>
+              <option value="0">everything to date</option>
+            </select>
+          </label>
+          <label class="field inline">
+            <span>Evidence</span>
+            <select id="evidence">
+              <option value="adjudicated">Court only</option>
+              <option value="official">Court and official</option>
+              <option value="dataset">Plus research datasets</option>
+              <option value="reported" selected>Plus press reporting</option>
+            </select>
+          </label>
+          <label class="field inline">
+            <span>Go to</span>
+            <select id="region">
+              <option value="region">The whole region</option>
+              <option value="middle-east">Middle East</option>
+              <option value="africa">Africa</option>
+              <option value="south-asia">South Asia</option>
+              <option value="europe">Europe</option>
+              <option value="americas">Americas</option>
+            </select>
+          </label>
+          <label class="toggle"><input id="ended" type="checkbox" /><span>Keep ended links and the dead</span></label>
+          <label class="toggle"><input id="show-notes" type="checkbox" checked /><span>Timeline notes</span></label>
+        </div>
+
+        <div id="ribbon" class="ribbon-wrap"></div>
+        <div id="milestones" class="milestones"></div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,77 @@
+{
+  "title": "Twelve stops",
+  "note": "The narration is the only editorial writing in this project. Everything it points at is a sourced record you can open in the panel. Rewrite these lines in your own voice; the stops are just dates, selections and viewports.",
+  "stops": [
+    {
+      "date": "1996-05",
+      "select": "actor:bin-laden",
+      "view": "south-asia",
+      "say": "Bin Laden leaves Sudan for Jalalabad. The dashed line is his documented track, and it breaks wherever the sources stop placing him. The Taliban link is the safe haven the 9/11 Commission describes."
+    },
+    {
+      "date": "1998-08-07",
+      "select": "event:1998-embassy-nairobi",
+      "view": "africa",
+      "say": "Two embassies, one morning, two countries. The first al-Qaeda attack on this map happens in East Africa, and almost everyone it killed was Kenyan or Tanzanian."
+    },
+    {
+      "date": "2001-09-11",
+      "select": "event:2001-09-11",
+      "view": "region",
+      "say": "The attack the rest of the map is organised around. Open the sources: the attribution rests on the 9/11 Commission, not on anyone's assertion here."
+    },
+    {
+      "date": "2003-03-01",
+      "select": "actor:ksm",
+      "view": "south-asia",
+      "say": "Khalid Sheikh Mohammed is detained in Pakistan. He sits at country precision, because the White House statement announcing it never names the city. His military commission case has still produced no verdict, so nothing here is court-established."
+    },
+    {
+      "date": "2004-10-15",
+      "select": "actor:zarqawi",
+      "view": "middle-east",
+      "say": "A year and a half into the occupation of Iraq, the State Department designates Zarqawi's group. Watch its name: the same designation follows it through four of them, ending at Islamic State."
+    },
+    {
+      "date": "2009-12-25",
+      "select": "actor:awlaki",
+      "view": "region",
+      "say": "Awlaki's network, two links deep. Fort Hood, Flight 253, a designation, a drone strike. The thin dotted lines are press-reported; set the evidence filter to court only and watch most of this disappear."
+    },
+    {
+      "date": "2014-02-03",
+      "select": "actor:isis",
+      "view": "middle-east",
+      "say": "Al-Qaeda publicly disowns ISIS. The link between them ends here, on the date of the statement, not on the date the relationship soured."
+    },
+    {
+      "date": "2014-06-12",
+      "select": "event:2014-camp-speicher",
+      "view": "middle-east",
+      "say": "Around 1,700 cadets and soldiers shot over three days at Tikrit. The largest dot on this map, and the one that got the least Western coverage of anything here."
+    },
+    {
+      "date": "2017-10-14",
+      "select": "event:2017-mogadishu",
+      "view": "africa",
+      "say": "More than 200 dead in Mogadishu, and no group named. Not because the record is thin, but because nobody claimed it. The map holds the gap rather than filling it."
+    },
+    {
+      "date": "2019-03-23",
+      "select": "event:2019-baghouz",
+      "view": "middle-east",
+      "say": "Baghouz. The territorial caliphate ends, and the Islamic State marker goes dark, because from here the sources document no base for it to hold."
+    },
+    {
+      "date": "2023-05-25",
+      "select": "actor:wagner",
+      "view": "africa",
+      "say": "One Treasury release puts Wagner in Mali, the Central African Republic and Sudan at once. Three markers, one organisation. In 2025 it leaves Mali and the other two stay."
+    },
+    {
+      "date": "2026-01-01",
+      "view": "region",
+      "say": "What you are looking at is 25 events. The real toll runs to hundreds of thousands, and the empty ground on this map is the part nobody has sourced yet. Open “What this map is made of” to see whose records it rests on."
+    }
+  ]
+}

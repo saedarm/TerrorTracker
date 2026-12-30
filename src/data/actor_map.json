@@ -1,0 +1,23 @@
+{
+  "note": "Names as UCDP writes them, mapped to actor ids in actors.json. UCDP's names are its own and rarely match ours, so this file is where the import's real work lives. Running the importer prints every unmapped perpetrator by death toll; add the ones you want and run it again.",
+  "ucdp": {
+    "IS": "isis",
+    "IS-K": "isis-k",
+    "Islamic State": "isis",
+    "ISGS": "isis",
+    "Al-Shabaab": "al-shabaab",
+    "al-Shabaab": "al-shabaab",
+    "AQAP": "aqap",
+    "al-Qaida in the Arabian Peninsula": "aqap",
+    "AQIM": "al-qaeda",
+    "al-Qaida": "al-qaeda",
+    "Taleban": "taliban",
+    "Taliban": "taliban",
+    "Jama'atu Ahlis Sunna Lidda'awati wal-Jihad": "boko-haram",
+    "Boko Haram": "boko-haram",
+    "Hezbollah": "hezbollah",
+    "LeT": "lashkar-e-taiba",
+    "Lashkar-e-Taiba": "lashkar-e-taiba",
+    "Wagner Group": "wagner"
+  }
+}
