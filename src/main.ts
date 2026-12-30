@@ -513,7 +513,10 @@ function boot(): void {
   $("#composition-detail").innerHTML = compositionPanel(composition(store));
   $("#stamp").textContent = `Data version ${__DATA_VERSION__}, built ${__BUILT__}`;
 
-  map.on("load", render);
+  // A shared tour link carries its stop, so restore the whole stop — date, selection and
+  // viewport — not just the narration. Waits for load so fitBounds has a sized map.
+  const start = () => (state.stop !== null ? goToStop(state.stop) : render());
+  map.on("load", start);
   render();
 }
 

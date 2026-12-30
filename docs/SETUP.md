@@ -32,12 +32,12 @@ No winget? Download from [nodejs.org](https://nodejs.org) (take the LTS button) 
 
 Unzip `terrornetwork-web.zip` somewhere you'll find again — `C:\Users\<you>\Projects\` is fine. Avoid OneDrive folders; its sync fights with `node_modules` and you'll get strange file-locking errors.
 
-The folder inside the zip is called `tn`. Rename it to `terrornetwork`.
+The folder inside the zip is called `tn`. Rename it to `TerrorTracker`, to match the repository.
 
 Now point PowerShell at it. Every command after this runs from inside that folder:
 
 ```powershell
-cd C:\Users\<you>\Projects\terrornetwork
+cd C:\Users\<you>\Projects\TerrorTracker
 ```
 
 Confirm you're in the right place — this should list `package.json`, `index.html`, `src`:
@@ -139,15 +139,15 @@ Never commit the raw CSV. `.gitignore` already blocks it.
 
 ### Create the repository
 
-Go to [github.com/new](https://github.com/new). Name it `terrornetwork`. Leave every initialisation box **unchecked** — no README, no .gitignore, no licence. The project already has them, and letting GitHub add its own creates a conflict on your first push.
+Go to [github.com/new](https://github.com/new). Name it `TerrorTracker`. Leave every initialisation box **unchecked** — no README, no .gitignore, no licence. The project already has them, and letting GitHub add its own creates a conflict on your first push.
 
 ### Push
 
 ```powershell
 git init -b main
 git add .
-git commit -m "TerrorNetwork: sourced terror-network map on a timeline"
-git remote add origin https://github.com/saedarm/terrornetwork.git
+git commit -m "TerrorTracker: sourced terror-network map on a timeline"
+git remote add origin https://github.com/saedarm/TerrorTracker.git
 git push -u origin main
 ```
 
@@ -187,7 +187,7 @@ The repo already has `.github/workflows/deploy.yml`, which validates, tests, bui
 Then push anything, or go to the **Actions** tab and run "Deploy to GitHub Pages" by hand. The run takes a couple of minutes and the finished deploy prints your URL:
 
 ```
-https://saedarm.github.io/terrornetwork/
+https://saedarm.github.io/TerrorTracker/
 ```
 
 The build uses relative asset paths, so the subfolder in that URL works with no configuration.
@@ -199,12 +199,12 @@ If a deploy fails, open the Actions tab and read the failed step. A red `npm run
 Better if you want a custom domain or faster builds.
 
 1. [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**
-2. Authorise GitHub, pick `terrornetwork`
+2. Authorise GitHub, pick `TerrorTracker`
 3. Build command: `npm run build`
 4. Build output directory: `dist`
 5. Save and deploy
 
-You get `terrornetwork.pages.dev`, and a custom domain is a few clicks in the same panel. It redeploys on every push.
+You get `terrortracker.pages.dev`, and a custom domain is a few clicks in the same panel. It redeploys on every push.
 
 Don't use both at once, or you'll have two URLs drifting apart.
 

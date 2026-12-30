@@ -1,8 +1,12 @@
-# TerrorNetwork
+# TerrorTracker
+
+**[Open the map →](https://saedarm.github.io/TerrorTracker/)**
 
 An interactive map of terrorist networks on a draggable timeline: people, organisations, the documented links between them, and the attacks and counterterrorism actions that tie them to places. A static web app, so it deploys as a link rather than an installer.
 
 The schema enforces "facts only" mechanically. Every claim carries an evidence grade, and the validator checks that the cited sources can actually carry it. Nothing renders that hasn't passed.
+
+Start with **[Take the tour](https://saedarm.github.io/TerrorTracker/#t=0)**, twelve stops from bin Laden leaving Sudan in 1996 to what the map is still missing.
 
 New to the project? **[docs/SETUP.md](docs/SETUP.md)** walks through the whole thing on Windows: installing Node, running it locally, importing UCDP, pushing to GitHub and hosting it.
 
@@ -142,7 +146,9 @@ Two analytical framings from Benjamin and Simon's May 2024 Atlantic essay sit in
 
 ## Deploying
 
-`.github/workflows/deploy.yml` builds and deploys to GitHub Pages on every push to `main`, after the data checks and tests pass. Switch it on in Settings → Pages → Source → GitHub Actions. Cloudflare Pages works too: build command `npm run build`, output directory `dist`. The build uses relative asset paths, so a project subfolder in the URL needs no configuration.
+Live at **https://saedarm.github.io/TerrorTracker/**.
+
+`.github/workflows/deploy.yml` builds and deploys there on every push to `main`, after the data checks and tests pass, so a sourcing error never reaches the web. It is already switched on (Settings → Pages → Source → GitHub Actions). Cloudflare Pages works too: build command `npm run build`, output directory `dist`. The build uses relative asset paths, so a project subfolder in the URL needs no configuration.
 
 Imported UCDP events are bundled into the JavaScript at build time, so keep an import filtered — under about 5 MB in `src/data/events-ucdp.geojson`. Loading it at runtime instead is the change to make before importing the whole dataset.
 
