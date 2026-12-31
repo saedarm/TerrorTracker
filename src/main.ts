@@ -19,7 +19,17 @@ import {
   type TimedEvent,
 } from "./core/store";
 import { EVIDENCE_ORDER, type Evidence } from "./core/types";
-import { createMap, inkFor, setEvents, setLinks, setTrack, type EventShape, type LinkShape } from "./map";
+import {
+  createMap,
+  inkFor,
+  setEvents,
+  setLinks,
+  setTrack,
+  styleFor,
+  type Basemap,
+  type EventShape,
+  type LinkShape,
+} from "./map";
 import { actorPanel, chroniclePanel, compositionPanel, eventList, eventPanel, esc } from "./panel";
 import { Timeline } from "./timeline";
 import { reportToText } from "./core/validate";
@@ -31,6 +41,7 @@ interface State {
   floor: Evidence;
   windowDays: number;
   includeEnded: boolean;
+  basemap: Basemap;
   showNotes: boolean;
   selection: Selection;
   /** Index into the tour's stops, or null when not on the tour. */
@@ -53,6 +64,7 @@ const state: State = {
   floor: "reported",
   windowDays: 365,
   includeEnded: false,
+  basemap: "detail",
   showNotes: true,
   selection: null,
   stop: null,
@@ -72,6 +84,8 @@ function readHash(): void {
   const win = p.get("w");
   if (win !== null && !Number.isNaN(Number(win))) state.windowDays = Number(win);
   state.includeEnded = p.get("h") === "1";
+  const ground = p.get("b");
+  if (ground === "plate" || ground === "detail") state.basemap = ground;
   state.showNotes = p.get("n") !== "0";
   const stop = p.get("t");
   if (stop !== null && Number.isInteger(Number(stop))) {
@@ -91,6 +105,7 @@ function writeHash(): void {
     w: String(state.windowDays),
     h: state.includeEnded ? "1" : "0",
     n: state.showNotes ? "1" : "0",
+    b: state.basemap,
   });
   if (state.selection) p.set("s", `${state.selection.kind}:${state.selection.id}`);
   if (state.stop !== null) p.set("t", String(state.stop));
@@ -374,6 +389,18 @@ function stopPlayback(): void {
   $("#play").setAttribute("aria-pressed", "false");
 }
 
+/**
+ * Swap the ground under the data. setStyle throws away every source and layer, so the
+ * new style carries empty copies of ours and render() refills them once it is in place.
+ * The layer click handlers live on the map, not the style, and survive untouched.
+ */
+async function setBasemap(which: Basemap): Promise<void> {
+  state.basemap = which;
+  const next = await styleFor(which);
+  map.setStyle(next);
+  map.once("styledata", () => render());
+}
+
 // --- boot --------------------------------------------------------------------
 
 function boot(): void {
@@ -457,6 +484,9 @@ function boot(): void {
     state.showNotes = (e.target as HTMLInputElement).checked;
     render();
   });
+  $<HTMLSelectElement>("#basemap").addEventListener("change", (e) => {
+    void setBasemap((e.target as HTMLSelectElement).value as Basemap);
+  });
   $<HTMLSelectElement>("#region").addEventListener("change", (e) => {
     const box = REGIONS[(e.target as HTMLSelectElement).value];
     if (box) map.fitBounds([[box[0], box[1]], [box[2], box[3]]], { padding: 40, duration: 700 });
@@ -503,6 +533,7 @@ function boot(): void {
   $<HTMLSelectElement>("#window").value = String(state.windowDays);
   $<HTMLInputElement>("#ended").checked = state.includeEnded;
   $<HTMLInputElement>("#show-notes").checked = state.showNotes;
+  $<HTMLSelectElement>("#basemap").value = state.basemap;
 
   const { errors, warnings } = store.report;
   $("#data-check").textContent =
@@ -515,7 +546,13 @@ function boot(): void {
 
   // A shared tour link carries its stop, so restore the whole stop — date, selection and
   // viewport — not just the narration. Waits for load so fitBounds has a sized map.
-  const start = () => (state.stop !== null ? goToStop(state.stop) : render());
+  const start = () => {
+    if (state.stop !== null) goToStop(state.stop);
+    else render();
+    // The map opens on the plate, which needs no network, then fetches the detailed
+    // ground behind it. A slow or failed fetch costs nothing: the plate stays up.
+    if (state.basemap === "detail") void setBasemap("detail");
+  };
   map.on("load", start);
   render();
 }

@@ -45,7 +45,22 @@ const EVIDENCE_LINE: Record<Evidence, { width: number; dash?: number[] }> = {
 
 type Style = NonNullable<MapOptions["style"]>;
 
-function style(): Style {
+/** Which ground the data is drawn on. */
+export type Basemap = "plate" | "detail";
+
+/** OpenFreeMap serves OpenStreetMap vector tiles with no key, no signup and no quota. */
+const DETAIL_STYLE_URL = "https://tiles.openfreemap.org/styles/positron";
+
+/** The sources we fill at runtime. They survive a basemap change because we re-add them. */
+function dataSources(): Record<string, unknown> {
+  return {
+    links: { type: "geojson", data: empty },
+    track: { type: "geojson", data: empty },
+    events: { type: "geojson", data: empty },
+  };
+}
+
+function dataLayers(): unknown[] {
   const linkLayers = (Object.keys(EVIDENCE_LINE) as Evidence[]).map((grade) => {
     const spec = EVIDENCE_LINE[grade];
     return {
@@ -62,37 +77,7 @@ function style(): Style {
     };
   });
 
-  return {
-    version: 8,
-    sources: {
-      land: { type: "geojson", data: basemap.land },
-      borders: { type: "geojson", data: basemap.borders as never },
-      graticule: { type: "geojson", data: graticule() },
-      links: { type: "geojson", data: empty },
-      track: { type: "geojson", data: empty },
-      events: { type: "geojson", data: empty },
-    },
-    layers: [
-      { id: "sea", type: "background", paint: { "background-color": "#DBDED6" } },
-      {
-        id: "graticule",
-        type: "line",
-        source: "graticule",
-        paint: { "line-color": "#CBCFC5", "line-width": 0.6 },
-      },
-      { id: "land", type: "fill", source: "land", paint: { "fill-color": "#F3F2EC" } },
-      {
-        id: "coast",
-        type: "line",
-        source: "land",
-        paint: { "line-color": "#AFB4A8", "line-width": 0.8 },
-      },
-      {
-        id: "borders",
-        type: "line",
-        source: "borders",
-        paint: { "line-color": "#C7CABF", "line-width": 0.7, "line-dasharray": [2, 2] },
-      },
+  return [
       {
         id: "track-line",
         type: "line",
@@ -132,8 +117,73 @@ function style(): Style {
           "circle-stroke-opacity": ["case", ["get", "dim"], 0.3, 0.95],
         },
       },
+  ];
+}
+
+/** The printed plate: coarse Natural Earth outlines, no labels, no network, no tiles. */
+function plateStyle(): Style {
+  return {
+    version: 8,
+    sources: {
+      // Credited on the source, not the control, so the line disappears with the plate.
+      land: {
+        type: "geojson",
+        data: basemap.land,
+        attribution: "Outlines: Natural Earth, via world-atlas",
+      },
+      borders: { type: "geojson", data: basemap.borders as never },
+      graticule: { type: "geojson", data: graticule() },
+      ...dataSources(),
+    },
+    layers: [
+      { id: "sea", type: "background", paint: { "background-color": "#DBDED6" } },
+      {
+        id: "graticule",
+        type: "line",
+        source: "graticule",
+        paint: { "line-color": "#CBCFC5", "line-width": 0.6 },
+      },
+      { id: "land", type: "fill", source: "land", paint: { "fill-color": "#F3F2EC" } },
+      {
+        id: "coast",
+        type: "line",
+        source: "land",
+        paint: { "line-color": "#AFB4A8", "line-width": 0.8 },
+      },
+      {
+        id: "borders",
+        type: "line",
+        source: "borders",
+        paint: { "line-color": "#C7CABF", "line-width": 0.7, "line-dasharray": [2, 2] },
+      },
+      ...dataLayers(),
     ],
-  };
+  } as Style;
+}
+
+/**
+ * The detailed ground: real coastlines, water, roads, and the country, state and city
+ * names you need to read the map at a glance. Our own layers go on top of theirs.
+ * If the fetch fails the plate is returned instead, so the map always draws something.
+ */
+export async function detailStyle(): Promise<Style> {
+  const res = await fetch(DETAIL_STYLE_URL);
+  if (!res.ok) throw new Error(`basemap ${res.status}`);
+  const base = (await res.json()) as { sources: Record<string, unknown>; layers: unknown[] };
+  return {
+    ...base,
+    sources: { ...base.sources, ...dataSources() },
+    layers: [...base.layers, ...dataLayers()],
+  } as Style;
+}
+
+export async function styleFor(which: Basemap): Promise<Style> {
+  if (which === "plate") return plateStyle();
+  try {
+    return await detailStyle();
+  } catch {
+    return plateStyle();
+  }
 }
 
 export interface LinkShape {
@@ -164,7 +214,7 @@ export interface TrackShape {
 export function createMap(container: HTMLElement): MapLibreMap {
   const map = new MapLibreMap({
     container,
-    style: style(),
+    style: plateStyle(),
     center: [28, 24],
     zoom: 2.4,
     minZoom: 1.2,
@@ -176,10 +226,7 @@ export function createMap(container: HTMLElement): MapLibreMap {
   map.touchZoomRotate.disableRotation();
   map.addControl(new NavigationControl({ showCompass: false }), "top-right");
   map.addControl(
-    new AttributionControl({
-      compact: true,
-      customAttribution: "Outlines: Natural Earth, via world-atlas",
-    }),
+    new AttributionControl({ compact: true }),
     "bottom-right",
   );
   return map;
