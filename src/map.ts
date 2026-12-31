@@ -192,8 +192,12 @@ function eventRadius(e: EventShape): number {
 }
 
 function source(map: MapLibreMap, id: string): GeoJSONSource | null {
-  // render() can run before the style finishes loading, and getSource is undefined until then.
-  return map.isStyleLoaded() ? ((map.getSource(id) as GeoJSONSource | undefined) ?? null) : null;
+  // render() can run before the style finishes loading, and getSource is undefined until then,
+  // so the existence of the source is the guard. Not isStyleLoaded(): that stays false while the
+  // style has any outstanding work, including well after the load event, and every setData call
+  // was being dropped on the floor. The map kept its land and borders, which are baked into the
+  // style, and silently lost everything we feed it at runtime: links, tracks and all the events.
+  return (map.getSource(id) as GeoJSONSource | undefined) ?? null;
 }
 
 export function setLinks(map: MapLibreMap, links: LinkShape[]): void {
