@@ -36,6 +36,13 @@
 
 * { box-sizing: border-box; }
 
+/*
+  A `display` rule on an element beats the user agent's [hidden] { display: none },
+  so #tour sat on screen permanently with no narration in it. Anything the code hides
+  with el.hidden stays hidden now.
+*/
+[hidden] { display: none !important; }
+
 html, body { height: 100%; }
 
 

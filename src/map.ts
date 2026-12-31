@@ -1,13 +1,21 @@
+// MapLibre 6 loads its worker from a separate file, resolved at runtime against
+// import.meta.url. Bundled, that points at our own chunk, so the worker 404s and the map
+// renders nothing but its background colour: no land, no borders, no links, no events.
+// Asking Vite for the worker's URL makes it emit the file and hand back the real path.
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import {
   AttributionControl,
   GeoJSONSource,
   Map as MapLibreMap,
   NavigationControl,
+  setWorkerUrl,
   type MapOptions,
 } from "maplibre-gl";
 import { basemap } from "./data";
 import { EVENT_INK, NETWORK_INK } from "./palette";
 import type { Evidence, EventType } from "./core/types";
+
+setWorkerUrl(workerUrl);
 
 /** Meridians and parallels every 15°, drawn as hairlines like an engraved plate. */
 function graticule(): GeoJSON.FeatureCollection {
